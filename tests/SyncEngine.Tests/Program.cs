@@ -22,3 +22,10 @@ try
     throw new Exception("Missing price accepted");
 }
 catch (System.Text.Json.JsonException) { Console.WriteLine("PASS required JSON fields"); }
+
+try
+{
+    Reconciler.ReadSnapshot("[{\"sku\":\"D\",\"name\":\"Duplicate quantity\",\"quantity\":1,\"Quantity\":2,\"price\":10}]", new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+    throw new Exception("Duplicate JSON property accepted");
+}
+catch (System.Text.Json.JsonException) { Console.WriteLine("PASS duplicate JSON property validation"); }
