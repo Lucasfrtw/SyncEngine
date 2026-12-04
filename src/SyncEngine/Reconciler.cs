@@ -1,6 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace SyncEngine;
 
-public sealed record Item(string Sku, string Name, int Quantity, decimal Price);
+public sealed record Item([property:JsonRequired] string Sku, [property:JsonRequired] string Name, [property:JsonRequired] int Quantity, [property:JsonRequired] decimal Price);
 public sealed record Result(Item[] Items, int Added, int Updated, int Unchanged, int CatalogOnly);
 
 public static class Reconciler

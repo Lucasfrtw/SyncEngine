@@ -14,8 +14,21 @@ try
     if (args[2] == "--output")
     {
         var bytes = JsonSerializer.SerializeToUtf8Bytes(result.Items,options);
-        using var stream = new FileStream(args[3],FileMode.CreateNew,FileAccess.Write);
-        stream.Write(bytes);
+        var destination = Path.GetFullPath(args[3]);
+        var temporary = Path.Combine(Path.GetDirectoryName(destination)!, "." + Guid.NewGuid().ToString("N") + ".tmp");
+        try
+        {
+            using (var stream = new FileStream(temporary,FileMode.CreateNew,FileAccess.Write))
+            {
+                stream.Write(bytes);
+                stream.Flush(true);
+            }
+            File.Move(temporary,destination,false);
+        }
+        finally
+        {
+            if (File.Exists(temporary)) File.Delete(temporary);
+        }
     }
     Console.WriteLine(JsonSerializer.Serialize(new { result.Added,result.Updated,result.Unchanged,result.CatalogOnly,Total=result.Items.Length,DryRun=args[2]=="--dry-run" }, options));
     return 0;

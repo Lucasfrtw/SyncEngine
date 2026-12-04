@@ -1,16 +1,27 @@
-# SyncEngine — Inventory reconciliation utility
+# SyncEngine
 
-A .NET console application that reconciles supplier inventory snapshots with a local catalog. It identifies added, updated and unchanged items, preserves catalog-only records, and supports a dry run before committing changes.
+Reconcile supplier inventory snapshots with a local product catalog. Inspect the proposed changes before writing a new catalog.
 
-## Quick start
+## Example
+
 .NET 8 SDK or later.
+
 ```sh
 dotnet run --project src/SyncEngine -- samples/supplier.json samples/catalog.json --dry-run
 dotnet run --project src/SyncEngine -- samples/supplier.json samples/catalog.json --output result.json
 dotnet run --project tests/SyncEngine.Tests
 ```
 
-Input is a JSON array of objects with sku, name, quantity, price. SKU comparison is case-insensitive. Invalid rows and duplicate keys fail before writing output. Output is created exclusively to prevent accidental overwrites. Decimal prices preserve monetary precision. Results are ordered by SKU for deterministic output.
+The fictional sample contains one new SKU, one updated SKU and one catalog-only SKU. The dry run reports the changes without writing output.
+
+## Reconciliation rules
+
+- Case-insensitive SKU identity; duplicate keys fail validation.
+- Missing fields, invalid quantities and monetary precision are rejected.
+- Catalog-only items are retained; no implicit deletion.
+- Deterministic ordering and idempotent merging.
+- Output is staged in a temporary file and moved into place without overwriting existing files.
 
 ## Scope
-Independent, AI-assisted portfolio prototype. This is a local file-to-file reconciliation engine, not an enterprise deployment. Future extensions: database adapters, scheduled jobs, external APIs and observability.
+
+Local file-to-file integration prototype. Database adapters, scheduled execution and remote supplier authentication are not implemented. Independent portfolio project.

@@ -15,3 +15,10 @@ try { Reconciler.Merge(new[] { incoming[0],incoming[0] },initial); throw new Exc
 catch (ArgumentException) { Console.WriteLine("PASS duplicate validation"); }
 try { Reconciler.Merge(new[] { new Item("D","Invalid",-1,1m) },initial); throw new Exception("Negative accepted"); }
 catch (ArgumentException) { Console.WriteLine("PASS quantity validation"); }
+
+try
+{
+    System.Text.Json.JsonSerializer.Deserialize<Item>("{\"Sku\":\"D\",\"Name\":\"Missing price\",\"Quantity\":1}");
+    throw new Exception("Missing price accepted");
+}
+catch (System.Text.Json.JsonException) { Console.WriteLine("PASS required JSON fields"); }
