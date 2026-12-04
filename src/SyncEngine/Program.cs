@@ -9,7 +9,7 @@ if (args.Length < 3 || (args[2] == "--dry-run" ? args.Length != 3 : args[2] != "
 try
 {
     var options = new JsonSerializerOptions { PropertyNamingPolicy=JsonNamingPolicy.CamelCase, PropertyNameCaseInsensitive=true, WriteIndented=true };
-    Item[] Read(string path) => JsonSerializer.Deserialize<Item[]>(File.ReadAllText(path),options) ?? throw new ArgumentException("Expected a JSON array.");
+    Item[] Read(string path) => Reconciler.ReadSnapshot(File.ReadAllText(path), options);
     var result = Reconciler.Merge(Read(args[0]),Read(args[1]));
     if (args[2] == "--output")
     {
