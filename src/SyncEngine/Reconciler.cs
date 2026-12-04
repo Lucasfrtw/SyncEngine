@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using System.Text.Json;
 
 namespace SyncEngine;
 
@@ -7,6 +8,24 @@ public sealed record Result(Item[] Items, int Added, int Updated, int Unchanged,
 
 public static class Reconciler
 {
+    public static Item[] ReadSnapshot(string json, JsonSerializerOptions options)
+    {
+        using var document = JsonDocument.Parse(json);
+        if (document.RootElement.ValueKind != JsonValueKind.Array)
+            throw new JsonException("Expected a JSON array.");
+        foreach (var row in document.RootElement.EnumerateArray())
+        {
+            if (row.ValueKind != JsonValueKind.Object)
+                throw new JsonException("Expected an inventory object.");
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var property in row.EnumerateObject())
+                if (!names.Add(property.Name))
+                    throw new JsonException("Duplicate property: " + property.Name);
+        }
+        return JsonSerializer.Deserialize<Item[]>(json, options)
+            ?? throw new JsonException("Expected a JSON array.");
+    }
+
     private static Dictionary<string,Item> Index(IEnumerable<Item> items)
     {
         var result = new Dictionary<string,Item>(StringComparer.OrdinalIgnoreCase);
