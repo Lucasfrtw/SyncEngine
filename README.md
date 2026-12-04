@@ -1,5 +1,7 @@
 # SyncEngine
 
+![SyncEngine — project workflow](assets/overview.svg)
+
 Reconcile supplier inventory snapshots with a local product catalog. Inspect the proposed changes before writing a new catalog.
 
 ## Example
@@ -22,6 +24,6 @@ The fictional sample contains one new SKU, one updated SKU and one catalog-only 
 - Deterministic ordering and idempotent merging.
 - Output is staged in a temporary file and moved into place without overwriting existing files.
 
-## Scope
+## Limitations
 
 Local file-to-file integration prototype. Database adapters, scheduled execution and remote supplier authentication are not implemented. Independent portfolio project.
