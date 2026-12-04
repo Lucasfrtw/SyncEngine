@@ -1,0 +1,14 @@
+[
+  {
+    "sku": "A",
+    "name": "Cable",
+    "quantity": 3,
+    "price": 10
+  },
+  {
+    "sku": "B",
+    "name": "Adapter",
+    "quantity": 1,
+    "price": 20
+  }
+]
